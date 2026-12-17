@@ -851,9 +851,50 @@
 }
 
 .mem-home .mem-home-quote .mem-home-quote-sentence {
+  flex: 1;
+  min-width: 0;
   font-size: 1.08rem;
   line-height: 1.7;
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.mem-home .mem-home-quote-refresh {
+  display: inline-flex;
+  min-height: 2.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.7rem;
+  background: hsl(var(--background) / 0.78);
+  padding: 0.4rem 0.75rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.mem-home .mem-home-quote-refresh:hover:enabled,
+.mem-home .mem-home-quote-refresh:focus-visible {
+  border-color: hsl(var(--primary) / 0.44);
+  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+}
+
+.mem-home .mem-home-quote-refresh:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+.mem-home .mem-home-quote-refresh:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 @media (max-width: 768px) {
@@ -999,6 +1040,7 @@
   }
 
   .mem-home .mem-home-quote > div {
+    gap: 0.6rem;
     padding: 0.8rem 1rem;
   }
 
@@ -1010,6 +1052,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mem-home .mem-label,
   .mem-home .mem-label :where(svg),
+  .mem-home .mem-home-quote-refresh,
   .mem-home .mem-life-liquid-water {
     transition: none;
   }

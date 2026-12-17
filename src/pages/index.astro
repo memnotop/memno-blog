@@ -11,7 +11,7 @@ import config, { footerQuotes } from '@/site-config'
 import '@/assets/styles/mem-home.css'
 
 const articlePosts = await getSortedArticlePosts()
-const footerQuote = footerQuotes[Math.floor(Math.random() * footerQuotes.length)]
+const footerQuote = footerQuotes[0] ?? ''
 
 const dateFormatter = new Intl.DateTimeFormat('en', {
   month: 'short',
@@ -94,7 +94,7 @@ const githubChartUrl = `https://ghchart.rshah.org/${githubUsername}`
       </Section>
 
       <div class='flex justify-center'>
-        <blockquote class='mem-home-quote'>
+        <blockquote class='mem-home-quote' data-quotes={JSON.stringify(footerQuotes)}>
           <div class='mem-home-quote-card'>
             <span
               class='relative flex h-2 w-2 flex-none items-center justify-center'
@@ -105,7 +105,23 @@ const githubChartUrl = `https://ghchart.rshah.org/${githubUsername}`
               ></span>
               <span class='size-2 rounded-full bg-green-400'></span>
             </span>
-            <p class='mem-home-quote-sentence'>{footerQuote}</p>
+            <p
+              class='mem-home-quote-sentence'
+              id='home-quote-sentence'
+              aria-live='polite'
+              aria-atomic='true'
+            >
+              {footerQuote}
+            </p>
+            <button
+              class='mem-home-quote-refresh'
+              type='button'
+              aria-label='随机换一句格言'
+              aria-controls='home-quote-sentence'
+              disabled
+            >
+              换一句
+            </button>
           </div>
         </blockquote>
       </div>
@@ -170,4 +186,26 @@ const githubChartUrl = `https://ghchart.rshah.org/${githubUsername}`
       </Section>
     </div>
   </main>
+
+  <Fragment slot='body-end'>
+    <script>
+      const quoteCard = document.querySelector<HTMLElement>('.mem-home-quote')
+      const sentence = quoteCard?.querySelector<HTMLElement>('.mem-home-quote-sentence')
+      const refreshButton = quoteCard?.querySelector<HTMLButtonElement>('.mem-home-quote-refresh')
+
+      if (quoteCard && sentence && refreshButton) {
+        const quotes: string[] = JSON.parse(quoteCard.dataset.quotes ?? '[]')
+        sentence.textContent =
+          quotes[Math.floor(Math.random() * quotes.length)] ?? sentence.textContent
+        refreshButton.disabled = new Set(quotes).size < 2
+
+        refreshButton.addEventListener('click', () => {
+          const availableQuotes = quotes.filter((quote) => quote !== sentence.textContent)
+          sentence.textContent =
+            availableQuotes[Math.floor(Math.random() * availableQuotes.length)] ??
+            sentence.textContent
+        })
+      }
+    </script>
+  </Fragment>
 </PageLayout>
